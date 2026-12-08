@@ -88,11 +88,17 @@ Real OptionWrapper::NPV() const {
     // make the exercise decision, if the trade was not exercised yet
     if (!exercised_) {
         auto it = std::lower_bound(effectiveExerciseDates_.begin(), effectiveExerciseDates_.end(), today);
+
         bool exerciseToday = it != effectiveExerciseDates_.end() && today == *it;
-        if (exerciseToday && exercise()) {
+        bool pastLastExerciseDate = isPhysicalDelivery_ && today > effectiveExerciseDates_.back();
+
+        if ((exerciseToday || pastLastExerciseDate) && exercise()) {
+            Size index = pastLastExerciseDate ? effectiveExerciseDates_.size() - 1
+                                              : std::distance(effectiveExerciseDates_.begin(), it);
+
             exercised_ = true;
             exerciseDate_ = today;
-            exerciseSettlementDate_ = settlementDates_[std::distance(effectiveExerciseDates_.begin(), it)];
+            exerciseSettlementDate_ = settlementDates_[index];
         }
     }
 
