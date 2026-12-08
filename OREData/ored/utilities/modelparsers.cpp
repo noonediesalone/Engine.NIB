@@ -524,7 +524,7 @@ std::ostream& operator<<(std::ostream& out, SabrParametricVolatility::ModelVaria
     } else if (m == SabrParametricVolatility::ModelVariant::Hagan2002Normal) {
         out << "Hagan2002Normal";
     } else if (m == SabrParametricVolatility::ModelVariant::Hagan2002NormalZeroBeta) {
-        out << "Hagan200NormalZeroBeta";
+        out << "Hagan2002NormalZeroBeta";
     } else if (m == SabrParametricVolatility::ModelVariant::Antonov2015FreeBoundaryNormal) {
         out << "AntonovNormalZeroBeta";
     } else if (m == SabrParametricVolatility::ModelVariant::KienitzLawsonSwaynePde) {
